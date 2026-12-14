@@ -146,7 +146,7 @@ def validate_profile_url(raw_url: str) -> ProfileLink:
         )
         identifier = "/".join(segments) if valid else ""
     else:
-        reserved = RESERVED_PATHS.get(hostname, set())
+        reserved = RESERVED_PATHS.get(hostname, RESERVED_PATHS.get(hostname.removeprefix("www."), set()))
         valid = len(segments) == 1 and first not in reserved
         identifier = segments[0] if valid else ""
 
